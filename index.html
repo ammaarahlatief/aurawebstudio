@@ -8,9 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=3" />
+  <link rel="stylesheet" href="./style.css?v=4" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
@@ -42,10 +44,13 @@
   </header>
 
   <main id="top">
-    <section class="band-dark hero">
+    <section class="band-dark hero spotlight-zone">
       <div class="container hero-grid">
         <div>
-          <span class="mono eyebrow">Cape Town • Custom Code &amp; Shopify</span>
+          <div class="hero-kicker-row">
+            <span class="mono eyebrow">Cape Town • Custom Code &amp; Shopify</span>
+            <span class="mono live-clock" id="cptClock">CPT --:--</span>
+          </div>
           <h1 class="serif">Websites that feel <em>intentional</em>, not recycled.</h1>
           <p class="hero-copy">
             I build clean HTML/CSS/JS sites and Shopify stores for small businesses, creators, and sellers who want customers to understand what they do in five seconds.
@@ -72,7 +77,7 @@
           <div class="preview-frame" id="previewFrame">
             <div>
               <div class="mono" style="color: var(--forest);" id="previewTag">BESPOKE FRONTEND</div>
-              <h2 class="serif" style="font-size: 2.2rem; margin: 8px 0;" id="previewTitle">Zero bloat, fast on 4G.</h2>
+              <h2 class="serif" style="font-size: 2.25rem; margin: 8px 0;" id="previewTitle">Zero bloat, fast on 4G.</h2>
               <p style="margin: 0; color: var(--muted-dark); font-size: 0.94rem;" id="previewDesc">
                 Built around your actual offer, WhatsApp ordering, and clean mobile spacing—without heavy page-builder scripts.
               </p>
@@ -87,6 +92,30 @@
       </div>
     </section>
 
+    <div class="ticker-strip" aria-hidden="true">
+      <div class="ticker-track">
+        <span>HAND-CODED HTML / CSS / JS</span>
+        <span>•</span>
+        <span>SHOPIFY STOREFRONTS</span>
+        <span>•</span>
+        <span>CAPE TOWN BUILT</span>
+        <span>•</span>
+        <span>WHATSAPP &amp; ENQUIRY FLOWS</span>
+        <span>•</span>
+        <span>NO RECYCLED TEMPLATES</span>
+        <span>•</span>
+        <span>HAND-CODED HTML / CSS / JS</span>
+        <span>•</span>
+        <span>SHOPIFY STOREFRONTS</span>
+        <span>•</span>
+        <span>CAPE TOWN BUILT</span>
+        <span>•</span>
+        <span>WHATSAPP &amp; ENQUIRY FLOWS</span>
+        <span>•</span>
+        <span>NO RECYCLED TEMPLATES</span>
+      </div>
+    </div>
+
     <section class="band-light section-tight" id="about" style="border-bottom: 1px solid var(--line-dark);">
       <div class="container about-grid">
         <div>
@@ -95,10 +124,13 @@
         </div>
         <div class="about-copy">
           <p>
-            I'm a Cape Town-based developer and UNISA student who got into web builds by coding real storefronts for local sellers—starting with my own market tables and sister's jewellery catalogue.
+            I'm a Cape Town-based builder and UNISA student who started making websites out of pure curiosity—turning rough ideas from my own market tables and client briefs into things people can actually click and use.
           </p>
           <p>
-            When you message Aura Web Studio, you talk straight to the person writing the layout, wiring the forms, and fixing mobile spacing. No bloated templates, no disappearing account reps.
+            I love coding because it's one of the few places where you can take an empty screen at midnight, solve a layout puzzle line by line, and end up with something calm, fast, and unmistakably yours.
+          </p>
+          <p>
+            When you message Aura Web Studio, you talk straight to me—no account managers, no bloated page builders, no disappearing handoffs.
           </p>
         </div>
       </div>
@@ -249,7 +281,7 @@
       </div>
     </section>
 
-    <section class="band-dark section" id="work">
+    <section class="band-dark section spotlight-zone" id="work">
       <div class="container">
         <div class="section-head">
           <div>
@@ -262,9 +294,9 @@
         <div class="work-grid">
           <article class="work-card">
             <div>
-              <span class="mono" style="color: var(--sage);">WOMEN'S JEWELLERY • LIVE</span>
+              <span class="mono" style="color: var(--sage);">JEWELLERY CATALOGUE • LIVE</span>
               <h3>4evercharmed</h3>
-              <p>Multi-page catalogue for gold- and silver-plated stainless steel pieces with analytics tracking and quick order enquiries.</p>
+              <p>Multi-page catalogue for plated stainless steel pieces with analytics tracking and quick order enquiries.</p>
             </div>
             <div class="work-links">
               <a href="https://4evercharmed.co.za" target="_blank" rel="noopener" class="btn btn-sage btn-sm">Visit 4evercharmed.co.za</a>
@@ -346,7 +378,7 @@
       </div>
     </section>
 
-    <section class="band-dark section" id="enquiry">
+    <section class="band-dark section spotlight-zone" id="enquiry">
       <div class="container">
         <div class="enquiry-box">
           <form class="form-grid" id="enquiryForm">
@@ -418,9 +450,10 @@
         <a href="#work">Work</a>
         <a href="#top">Back to top</a>
       </div>
+      <span class="mono footer-year">© 2026 Aura Web Studio</span>
     </div>
   </footer>
 
-  <script src="./script.js?v=3"></script>
+  <script src="./script.js?v=4"></script>
 </body>
 </html>

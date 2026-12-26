@@ -155,8 +155,46 @@ document.getElementById("enquiryForm").addEventListener("submit", (e) => {
   window.open(`https://wa.me/?text=${text}`, "_blank", "noopener");
 });
 
-/* Smooth 3D card tilt + magnetic buttons (desktop pointer only) */
+/* Live Cape Town clock */
+function updateClock() {
+  const clock = document.getElementById("cptClock");
+  if (!clock) return;
+  try {
+    const time = new Intl.DateTimeFormat("en-ZA", {
+      timeZone: "Africa/Johannesburg",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).format(new Date());
+    clock.textContent = `CPT ${time}`;
+  } catch (_) {}
+}
+updateClock();
+setInterval(updateClock, 30000);
+
+/* Scroll progress hairline */
+const progressBar = document.getElementById("scrollProgress");
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!progressBar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progressBar.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(2)}%`;
+  },
+  { passive: true }
+);
+
+/* Smooth 3D card tilt, magnetic buttons, and cursor spotlight */
 if (window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+  document.querySelectorAll(".spotlight-zone").forEach((zone) => {
+    zone.addEventListener("mousemove", (e) => {
+      const r = zone.getBoundingClientRect();
+      zone.style.setProperty("--mx", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+      zone.style.setProperty("--my", `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+    });
+  });
+
   document.querySelectorAll(".pkg-card, .work-card, .showcase, .addon-item").forEach((card) => {
     card.dataset.tilt = "true";
     card.addEventListener("mousemove", (e) => {
