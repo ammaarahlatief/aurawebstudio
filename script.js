@@ -118,13 +118,18 @@ const modes = {
 document.querySelectorAll(".switch-pill").forEach((btn) => {
   btn.addEventListener("click", () => {
     const m = modes[btn.dataset.mode];
+    const frame = document.getElementById("previewFrame");
     document.querySelectorAll(".switch-pill").forEach((b) => b.classList.toggle("is-active", b === btn));
-    document.getElementById("previewTag").textContent = m.tag;
-    document.getElementById("previewTitle").textContent = m.title;
-    document.getElementById("previewDesc").textContent = m.desc;
-    document.getElementById("previewMetrics").innerHTML = m.metrics
-      .map(([v, l]) => `<div class="metric-box"><strong>${v}</strong><span>${l}</span></div>`)
-      .join("");
+    frame.classList.add("is-swapping");
+    setTimeout(() => {
+      document.getElementById("previewTag").textContent = m.tag;
+      document.getElementById("previewTitle").textContent = m.title;
+      document.getElementById("previewDesc").textContent = m.desc;
+      document.getElementById("previewMetrics").innerHTML = m.metrics
+        .map(([v, l]) => `<div class="metric-box"><strong>${v}</strong><span>${l}</span></div>`)
+        .join("");
+      frame.classList.remove("is-swapping");
+    }, 160);
   });
 });
 
@@ -149,5 +154,54 @@ document.getElementById("enquiryForm").addEventListener("submit", (e) => {
   const text = encodeURIComponent(document.getElementById("briefPreview").textContent);
   window.open(`https://wa.me/?text=${text}`, "_blank", "noopener");
 });
+
+/* Smooth 3D card tilt + magnetic buttons (desktop pointer only) */
+if (window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+  document.querySelectorAll(".pkg-card, .work-card, .showcase, .addon-item").forEach((card) => {
+    card.dataset.tilt = "true";
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+
+  document.querySelectorAll(".btn").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
+      btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
+  });
+}
+
+/* Scroll reveal */
+const revealTargets = document.querySelectorAll("section .container > *");
+revealTargets.forEach((el) => el.classList.add("reveal"));
+
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealTargets.forEach((el) => io.observe(el));
+} else {
+  revealTargets.forEach((el) => el.classList.add("is-visible"));
+}
 
 updatePrices();
