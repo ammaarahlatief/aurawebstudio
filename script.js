@@ -1,182 +1,153 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // 1. Current year in footer
-  const yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+const RATES = {
+  ZAR: { symbol: "R", rate: 1 },
+  USD: { symbol: "$", rate: 0.055 },
+  GBP: { symbol: "£", rate: 0.043 }
+};
 
-  // 2. Top scroll bar and sticky header shadow
-  const progressEl = document.getElementById("scrollProgress");
-  const headerEl = document.getElementById("siteHeader");
+let currency = "ZAR";
+const selectedAddons = new Map();
 
-  window.addEventListener("scroll", () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+function formatMoney(zarAmount, suffix = "") {
+  const cfg = RATES[currency];
+  const converted = Math.round(Number(zarAmount) * cfg.rate);
+  return `${cfg.symbol}${converted.toLocaleString("en-ZA")}${suffix}`;
+}
 
-    if (progressEl) progressEl.style.width = `${progress}%`;
-    if (headerEl) headerEl.classList.toggle("scrolled", scrollTop > 20);
-  }, { passive: true });
-
-  // 3. Mobile menu toggle
-  const navToggle = document.querySelector(".nav-toggle");
-  const primaryNav = document.getElementById("primaryNav");
-
-  if (navToggle && primaryNav) {
-    navToggle.addEventListener("click", () => {
-      const isOpen = primaryNav.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    primaryNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        primaryNav.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-
-  // 4. Fade and slide things in as you scroll (mobile-safe)
-  const revealEls = document.querySelectorAll(".reveal");
-
-  const revealInView = () => {
-    const triggerBottom = window.innerHeight * 0.96;
-    revealEls.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= triggerBottom) {
-        el.classList.add("visible");
-      }
-    });
-  };
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.02, rootMargin: "0px 0px 50px 0px" }
-    );
-
-    revealEls.forEach((el) => observer.observe(el));
-    window.addEventListener("scroll", revealInView, { passive: true });
-    setTimeout(revealInView, 150);
-  } else {
-    revealEls.forEach((el) => el.classList.add("visible"));
-  }
-
-  // 5. Soft mint glow following the mouse on cards
-  document.querySelectorAll(".spotlight-card").forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty("--mouse-x", `${x}px`);
-      card.style.setProperty("--mouse-y", `${y}px`);
-    });
-  });
-
-  // 6. Gentle button movement on hover
-  document.querySelectorAll(".btn-magnetic").forEach((btn) => {
-    btn.addEventListener("mousemove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = (e.clientX - rect.left - rect.width / 2) * 0.16;
-      const y = (e.clientY - rect.top - rect.height / 2) * 0.16;
-      btn.style.transform = `translate(${x}px, ${y}px)`;
-    });
-
-    btn.addEventListener("mouseleave", () => {
-      btn.style.transform = "";
-    });
-  });
-
-  // 7. Desktop and mobile preview switch in past builds
-  document.querySelectorAll(".portfolio-card").forEach((card) => {
-    const buttons = card.querySelectorAll(".device-btn");
-    const stage = card.querySelector(".preview-stage");
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        if (stage) stage.dataset.mode = btn.dataset.view;
-      });
-    });
-  });
-
-  // 8. Package pick, care plan toggle, currency toggle, and WhatsApp message
-  let selectedPackage = "Free Consultation (General Chat)";
-  let includeCarePlan = false;
-
-  const selectedLabel = document.getElementById("selectedPackageLabel");
-  const whatsappLink = document.getElementById("whatsappLink");
-  const careToggle = document.getElementById("careToggle");
-  const currButtons = document.querySelectorAll(".curr-btn");
-  const priceCards = document.querySelectorAll(".price-card");
-
-  function updateEnquiryLinks() {
-    const fullScope = includeCarePlan
-      ? `${selectedPackage} + Care Plan (R450/month)`
-      : selectedPackage;
-
-    if (selectedLabel) selectedLabel.textContent = fullScope;
-
-    if (whatsappLink) {
-      const msg = `Hi Ammaarah, I'd like to have a free chat about: ${fullScope}.`;
-      whatsappLink.href = `https://wa.me/27839561961?text=${encodeURIComponent(msg)}`;
+function updatePrices() {
+  document.querySelectorAll("[data-zar]").forEach((el) => {
+    const zar = Number(el.dataset.zar);
+    if (!zar) return;
+    const suffix = el.dataset.suffix || "";
+    if (el.tagName === "OPTION") {
+      el.textContent = `${el.value} — ${formatMoney(zar, suffix)}`;
+    } else {
+      el.textContent = formatMoney(zar, suffix);
     }
-  }
+  });
+  updateSummary();
+}
 
-  document.querySelectorAll(".package-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      selectedPackage = btn.dataset.package || "Free Consultation";
-      updateEnquiryLinks();
-      const contactSection = document.getElementById("contact");
-      if (contactSection) contactSection.scrollIntoView({ behavior: "smooth" });
-    });
+function updateSummary() {
+  const select = document.getElementById("packageSelect");
+  const opt = select.options[select.selectedIndex];
+  const pkgName = opt.value;
+  const pkgZar = Number(opt.dataset.zar || 0);
+
+  let addonZar = 0;
+  const addonNames = [];
+  selectedAddons.forEach((val, key) => {
+    addonNames.push(key);
+    addonZar += val.zar;
   });
 
-  if (careToggle) {
-    careToggle.addEventListener("change", () => {
-      includeCarePlan = careToggle.checked;
-      updateEnquiryLinks();
-    });
-  }
+  document.getElementById("summaryPkg").textContent = pkgName;
+  document.getElementById("summaryAddons").textContent = addonNames.length ? addonNames.join(", ") : "None";
+  document.getElementById("summaryTotal").textContent = formatMoney(pkgZar + addonZar);
 
-  const currencyFormat = {
-    ZAR: { symbol: "R", key: "zar" },
-    USD: { symbol: "$", key: "usd" },
-    GBP: { symbol: "£", key: "gbp" }
-  };
+  const name = document.getElementById("clientName").value.trim() || "there";
+  const brand = document.getElementById("clientBrand").value.trim();
+  const notes = document.getElementById("clientNotes").value.trim();
 
-  currButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+  const lines = [
+    `Hi Aura Web Studio, I'm ${name}${brand ? ` (${brand})` : ""}.`,
+    `Package: ${pkgName} (${formatMoney(pkgZar)})`,
+    addonNames.length ? `Add-ons: ${addonNames.join(", ")}` : null,
+    notes ? `Notes: ${notes}` : null
+  ].filter(Boolean);
 
-      const curr = btn.dataset.curr || "ZAR";
-      const cfg = currencyFormat[curr];
+  document.getElementById("briefPreview").textContent = lines.join("\n");
+}
 
-      priceCards.forEach((card) => {
-        const amountEl = card.querySelector(".price-amount");
-        const val = Number(card.dataset[cfg.key]);
-        if (amountEl && val) {
-          amountEl.textContent = `${cfg.symbol}${val.toLocaleString()}`;
-        }
-      });
-    });
-  });
-
-  // 9. Open and close FAQ items
-  document.querySelectorAll(".faq-item").forEach((item) => {
-    const questionBtn = item.querySelector(".faq-question");
-    if (!questionBtn) return;
-
-    questionBtn.addEventListener("click", () => {
-      const isOpen = item.classList.toggle("open");
-      questionBtn.setAttribute("aria-expanded", String(isOpen));
-    });
+document.querySelectorAll(".currency-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currency = btn.dataset.currency;
+    document.querySelectorAll(".currency-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+    updatePrices();
   });
 });
+
+document.querySelectorAll(".select-pkg").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const select = document.getElementById("packageSelect");
+    select.value = btn.dataset.name;
+    updateSummary();
+    document.getElementById("enquiry").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+document.querySelectorAll(".toggle-addon").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.name;
+    const zar = Number(btn.dataset.zar || 0);
+    if (selectedAddons.has(key)) {
+      selectedAddons.delete(key);
+      btn.classList.remove("btn-sage");
+      btn.classList.add("btn-ghost-light");
+    } else {
+      selectedAddons.set(key, { zar });
+      btn.classList.remove("btn-ghost-light");
+      btn.classList.add("btn-sage");
+    }
+    updateSummary();
+  });
+});
+
+const modes = {
+  bespoke: {
+    tag: "BESPOKE FRONTEND",
+    title: "Zero bloat, fast on 4G.",
+    desc: "Built around your actual offer, WhatsApp ordering, and clean mobile spacing—without heavy page-builder scripts.",
+    metrics: [
+      ["< 1.1s", "First load feel"],
+      ["100%", "Layout control"],
+      ["R0/mo", "Theme bloat"]
+    ]
+  },
+  shopify: {
+    tag: "SHOPIFY COMMERCE",
+    title: "Stock, checkout, ready.",
+    desc: "Collections, variant rules, local shipping rates, and clean handover notes so you can run sales without guessing.",
+    metrics: [
+      ["Live", "Inventory sync"],
+      ["ZAR+", "Payment gateways"],
+      ["1-on-1", "Store walkthrough"]
+    ]
+  }
+};
+
+document.querySelectorAll(".switch-pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const m = modes[btn.dataset.mode];
+    document.querySelectorAll(".switch-pill").forEach((b) => b.classList.toggle("is-active", b === btn));
+    document.getElementById("previewTag").textContent = m.tag;
+    document.getElementById("previewTitle").textContent = m.title;
+    document.getElementById("previewDesc").textContent = m.desc;
+    document.getElementById("previewMetrics").innerHTML = m.metrics
+      .map(([v, l]) => `<div class="metric-box"><strong>${v}</strong><span>${l}</span></div>`)
+      .join("");
+  });
+});
+
+["clientName", "clientBrand", "packageSelect", "clientNotes"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", updateSummary);
+  document.getElementById(id).addEventListener("change", updateSummary);
+});
+
+document.getElementById("copyBriefBtn").addEventListener("click", async () => {
+  const text = document.getElementById("briefPreview").textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById("copyBriefBtn");
+    const prev = btn.textContent;
+    btn.textContent = "Copied";
+    setTimeout(() => (btn.textContent = prev), 1400);
+  } catch (_) {}
+});
+
+document.getElementById("enquiryForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = encodeURIComponent(document.getElementById("briefPreview").textContent);
+  window.open(`https://wa.me/?text=${text}`, "_blank", "noopener");
+});
+
+updatePrices();
