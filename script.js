@@ -12,6 +12,20 @@ const fmt = (zar, suffix = "") => {
   return `${r.symbol}${Math.round(Number(zar) * r.rate).toLocaleString("en-ZA")}${suffix}`;
 };
 
+function buildMessage() {
+  const name = document.getElementById("bName").value.trim() || "there";
+  const brand = document.getElementById("bBrand").value.trim();
+  const pkg = document.getElementById("bPkg").value;
+  const notes = document.getElementById("bNotes").value.trim();
+  const extraList = Array.from(extras.keys());
+  return [
+    `Hi Aura Web Studio, I'm ${name}${brand ? ` (${brand})` : ""}.`,
+    `Package: ${pkg}`,
+    extraList.length ? `Add-ons: ${extraList.join(", ")}` : null,
+    notes ? `Notes: ${notes}` : null
+  ].filter(Boolean).join("\n");
+}
+
 function syncPrices() {
   document.querySelectorAll(".rate-price[data-zar]").forEach((el) => {
     el.textContent = fmt(el.dataset.zar);
@@ -42,6 +56,7 @@ function syncBrief() {
     ? `Est. ${fmt(pkgZar + extraZar)} + ${extraNames.join(", ")}`
     : `Est. ${fmt(pkgZar)}`;
   document.getElementById("bTotal").textContent = totalLabel;
+  document.getElementById("briefPreview").textContent = buildMessage();
 }
 
 document.querySelectorAll(".curr button").forEach((btn) => {
@@ -49,6 +64,25 @@ document.querySelectorAll(".curr button").forEach((btn) => {
     curr = btn.dataset.curr;
     document.querySelectorAll(".curr button").forEach((b) => b.classList.toggle("is-on", b === btn));
     syncPrices();
+  });
+});
+
+document.querySelectorAll(".filters button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const cat = btn.dataset.filter;
+    document.querySelectorAll(".filters button").forEach((b) => b.classList.toggle("is-on", b === btn));
+    let firstVisible = null;
+    document.querySelectorAll(".index-row").forEach((row) => {
+      const show = cat === "all" || row.dataset.cat === cat;
+      row.classList.toggle("is-hidden", !show);
+      if (show && !firstVisible) firstVisible = row;
+    });
+    if (firstVisible) {
+      document.querySelectorAll(".index-row").forEach((r) => r.classList.remove("is-active"));
+      firstVisible.classList.add("is-active");
+      document.getElementById("workMeta").textContent = firstVisible.dataset.meta;
+      document.getElementById("workNote").textContent = firstVisible.dataset.note;
+    }
   });
 });
 
@@ -79,6 +113,7 @@ document.querySelectorAll(".index-row").forEach((row) => {
   row.addEventListener("mouseenter", () => {
     document.querySelectorAll(".index-row").forEach((r) => r.classList.remove("is-active"));
     row.classList.add("is-active");
+    document.getElementById("workMeta").textContent = row.dataset.meta;
     document.getElementById("workNote").textContent = row.dataset.note;
   });
 });
@@ -88,28 +123,21 @@ document.querySelectorAll(".index-row").forEach((row) => {
   document.getElementById(id).addEventListener("change", syncBrief);
 });
 
-function buildMessage() {
-  const name = document.getElementById("bName").value.trim() || "there";
-  const brand = document.getElementById("bBrand").value.trim();
-  const pkg = document.getElementById("bPkg").value;
-  const notes = document.getElementById("bNotes").value.trim();
-  const extraList = Array.from(extras.keys());
-  return [
-    `Hi Aura Web Studio, I'm ${name}${brand ? ` (${brand})` : ""}.`,
-    `Package: ${pkg}`,
-    extraList.length ? `Add-ons: ${extraList.join(", ")}` : null,
-    notes ? `Notes: ${notes}` : null
-  ].filter(Boolean).join("\n");
-}
-
-document.getElementById("copyBtn").addEventListener("click", async () => {
+async function copyText(text, btn, doneLabel) {
   try {
-    await navigator.clipboard.writeText(buildMessage());
-    const btn = document.getElementById("copyBtn");
+    await navigator.clipboard.writeText(text);
     const old = btn.textContent;
-    btn.textContent = "Copied";
+    btn.textContent = doneLabel;
     setTimeout(() => (btn.textContent = old), 1400);
   } catch (_) {}
+}
+
+document.getElementById("copyEmailBtn").addEventListener("click", (e) => {
+  copyText("studio@aurawebstudio.co.za", e.currentTarget, "Copied email");
+});
+
+document.getElementById("copyBtn").addEventListener("click", (e) => {
+  copyText(buildMessage(), e.currentTarget, "Copied");
 });
 
 document.getElementById("briefForm").addEventListener("submit", (e) => {
