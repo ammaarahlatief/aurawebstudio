@@ -7,24 +7,24 @@ const RATES = {
 const CODE_SAMPLES = {
   html: {
     name: "index.html",
-    code: `<section class="catalogue" data-brand="4evercharmed">\n  <header><h1>Plated steel, priced clearly.</h1></header>\n  <ul id="grid" data-filter="all"></ul>\n</section>`,
-    tag: "CATALOGUE · 4EVERCHARMED",
-    title: "Plated steel, priced clearly.",
-    desc: "Hand-written markup means no unused scripts slowing down checkout on mobile data."
+    code: `<section class="catalogue" data-brand="4evercharmed">\n  <header><h1>Prices where buyers look.</h1></header>\n  <ul id="grid" data-filter="all"></ul>\n</section>`,
+    tag: "4EVERCHARMED",
+    title: "Prices right where people look.",
+    desc: "No heavy builder scripts sitting on top of your photos when someone opens the link on mobile data."
   },
   css: {
     name: "style.css",
-    code: `.catalogue {\n  background: #0D1110;\n  color: #F3F2EE;\n  border-top: 1px solid rgba(243,242,238,.14);\n  transition: padding-left .28s cubic-bezier(.22,1,.36,1);\n}`,
-    tag: "TYPOGRAPHY & RHYTHM",
-    title: "Hairlines over heavy boxes.",
-    desc: "Fluid clamp() scales and obsidian contrast keep product titles readable outdoors."
+    code: `.catalogue {\n  background: #0D1110;\n  color: #F3F2EE;\n  border-top: 1px solid rgba(243,242,238,.14);\n  transition: border-color .25s cubic-bezier(.22,1,.36,1);\n}`,
+    tag: "TYPE & HAIRLINES",
+    title: "Readable outside, not just in Figma.",
+    desc: "Fluid clamp() sizing and dark contrast so product names stay legible in daylight."
   },
   js: {
     name: "script.js",
     code: `grid.addEventListener("click", (e) => {\n  const item = e.target.closest("[data-sku]");\n  if (!item) return;\n  openOrderDrawer(item.dataset.sku);\n});`,
-    tag: "INTERACTION · VANILLA JS",
-    title: "Instant filters, zero bloat.",
-    desc: "Event delegation handles variants, currencies, and WhatsApp briefs in a few kilobytes."
+    tag: "VANILLA JS",
+    title: "Fast filters, no extra plugins.",
+    desc: "A few lines of delegated JS handle variants, currencies, and WhatsApp briefs."
   }
 };
 
@@ -94,8 +94,8 @@ function buildMessage() {
   const notes = document.getElementById("bNotes").value.trim();
   const extraList = Array.from(extras.keys());
   return [
-    `Hi Aura Web Studio, I'm ${name}${brand ? ` (${brand})` : ""}.`,
-    `Package: ${pkg}`,
+    `Hey Aura Web Studio, I'm ${name}${brand ? ` (${brand})` : ""}.`,
+    `Looking at: ${pkg}`,
     extraList.length ? `Add-ons: ${extraList.join(", ")}` : null,
     notes ? `Notes: ${notes}` : null
   ].filter(Boolean).join("\n");
@@ -162,10 +162,17 @@ document.querySelectorAll(".filters button").forEach((btn) => {
 });
 
 document.querySelectorAll(".rate-row").forEach((row) => {
-  row.addEventListener("click", () => {
+  const pick = () => {
     document.getElementById("bPkg").value = row.dataset.pkg;
     syncBrief();
     document.getElementById("brief").scrollIntoView({ behavior: "smooth" });
+  };
+  row.addEventListener("click", pick);
+  row.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      pick();
+    }
   });
 });
 
@@ -208,7 +215,7 @@ async function copyText(text, btn, doneLabel) {
 }
 
 document.getElementById("copyEmailBtn").addEventListener("click", (e) => {
-  copyText("studio@aurawebstudio.co.za", e.currentTarget, "Copied email");
+  copyText("studio@aurawebstudio.co.za", e.currentTarget, "Copied");
 });
 
 document.getElementById("copyBtn").addEventListener("click", (e) => {
@@ -220,7 +227,7 @@ document.getElementById("briefForm").addEventListener("submit", (e) => {
   window.open(`https://wa.me/?text=${encodeURIComponent(buildMessage())}`, "_blank", "noopener");
 });
 
-/* Pointer glow + subtle magnetic pull */
+/* Pointer glow, 3D tilt, shimmer, and magnetic pull */
 const finePointer = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
 if (finePointer) {
   window.addEventListener("mousemove", (e) => {
@@ -229,6 +236,23 @@ if (finePointer) {
     document.body.style.setProperty("--cx", `${e.clientX}px`);
     document.body.style.setProperty("--cy", `${e.clientY}px`);
   }, { passive: true });
+
+  document.querySelectorAll(".tilt-card").forEach((card) => {
+    const maxTilt = card.classList.contains("rate-row") || card.classList.contains("review-row") ? 2.2 : 4.2;
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--rx", `${((0.5 - py) * maxTilt).toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${((px - 0.5) * maxTilt).toFixed(2)}deg`);
+      card.style.setProperty("--sx", `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty("--sy", `${(py * 100).toFixed(1)}%`);
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  });
 
   document.querySelectorAll(".magnetic").forEach((el) => {
     el.addEventListener("mousemove", (e) => {
@@ -243,7 +267,7 @@ if (finePointer) {
   });
 }
 
-/* Scroll reveal */
+/* Scroll reveal & subtle masthead parallax */
 const reveals = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
@@ -260,9 +284,14 @@ if ("IntersectionObserver" in window) {
 }
 
 const bar = document.getElementById("hairlineProgress");
+const mastH1 = document.querySelector(".mast h1");
 window.addEventListener("scroll", () => {
+  const y = window.scrollY;
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  bar.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+  bar.style.width = `${max > 0 ? Math.min(100, (y / max) * 100) : 0}%`;
+  if (mastH1 && finePointer) {
+    mastH1.style.setProperty("--py-drift", `${Math.min(28, y * 0.08).toFixed(1)}px`);
+  }
 }, { passive: true });
 
 function tickClock() {

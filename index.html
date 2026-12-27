@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=8" />
+  <link rel="stylesheet" href="./style.css?v=9" />
 </head>
 <body>
   <div class="hairline-progress" id="hairlineProgress" aria-hidden="true"></div>
@@ -30,91 +30,91 @@
     <div class="curr" role="group" aria-label="Currency">
       <button type="button" class="is-on" data-curr="ZAR">ZAR</button>
       <button type="button" data-curr="USD">USD</button>
-      <button type="button" class="curr button" data-curr="GBP">GBP</button>
+      <button type="button" data-curr="GBP">GBP</button>
     </div>
   </header>
 
   <main id="top">
-    <section class="mast reveal">
+    <section class="mast reveal" data-parallax="0.08">
       <div class="mast-meta mono">
         <span>CAPE TOWN</span>
         <span id="clock">CPT --:--</span>
-        <span>DIRECT STUDIO</span>
+        <span>NO MIDDLEMEN</span>
       </div>
-      <h1 class="serif">Sites built by hand for people who actually sell.</h1>
+      <h1 class="serif">Good sites shouldn't feel like homework to buy from.</h1>
       <p class="mast-sub">
-        Custom HTML, CSS, and JavaScript—plus Shopify setups—without bloated themes or agency theatre.
+        I write HTML, CSS, and JavaScript by hand—and set up Shopify stores—so small brands can show their work, take orders, and stop losing people in DMs.
       </p>
       <div class="mast-actions">
-        <a href="#brief" class="sage-btn magnetic">Start a brief</a>
-        <button type="button" class="ghost-btn magnetic" id="copyEmailBtn">Copy aurawebbsstudio@gmail.com</button>
+        <a href="#brief" class="sage-btn magnetic">Send a brief</a>
+        <button type="button" class="ghost-btn magnetic" id="copyEmailBtn">studio@aurawebstudio.co.za</button>
       </div>
     </section>
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>CUSTOM HTML / CSS / JS</span>
+        <span>HAND-CODED HTML / CSS / JS</span>
         <span>/</span>
-        <span>SHOPIFY STOREFRONTS</span>
+        <span>SHOPIFY SETUPS</span>
         <span>/</span>
-        <span>50% DEPOSIT TO BOOK</span>
-        <span>/</span>
-        <span>ZAR · USD · GBP</span>
-        <span>/</span>
-        <span>CAPE TOWN BUILT</span>
-        <span>/</span>
-        <span>CUSTOM HTML / CSS / JS</span>
-        <span>/</span>
-        <span>SHOPIFY STOREFRONTS</span>
-        <span>/</span>
-        <span>50% DEPOSIT TO BOOK</span>
+        <span>50% DEPOSIT TO LOCK A SLOT</span>
         <span>/</span>
         <span>ZAR · USD · GBP</span>
         <span>/</span>
-        <span>CAPE TOWN BUILT</span>
+        <span>CAPE TOWN</span>
+        <span>/</span>
+        <span>HAND-CODED HTML / CSS / JS</span>
+        <span>/</span>
+        <span>SHOPIFY SETUPS</span>
+        <span>/</span>
+        <span>50% DEPOSIT TO LOCK A SLOT</span>
+        <span>/</span>
+        <span>ZAR · USD · GBP</span>
+        <span>/</span>
+        <span>CAPE TOWN</span>
       </div>
     </div>
 
     <section class="block reveal" id="work">
       <div class="block-head">
-        <div class="block-label mono">01 / SELECTED WORK</div>
+        <div class="block-label mono">01 / WHAT I'VE BUILT</div>
         <div class="filters mono" role="group" aria-label="Filter work">
           <button type="button" class="is-on" data-filter="all">All</button>
-          <button type="button" data-filter="catalogue">Catalogue</button>
-          <button type="button" data-filter="commerce">Commerce</button>
+          <button type="button" data-filter="catalogue">Catalogues</button>
+          <button type="button" data-filter="commerce">Shopify</button>
         </div>
       </div>
       <div class="work-layout">
         <ul class="index-list">
-          <li class="index-row is-active" data-cat="catalogue" data-meta="4EVERCHARMED.CO.ZA · LIVE" data-note="Multi-page catalogue for gold- and silver-plated stainless steel pieces with analytics and quick order enquiries.">
+          <li class="index-row is-active tilt-card" data-cat="catalogue" data-meta="4EVERCHARMED.CO.ZA · LIVE" data-note="Multi-page catalogue for plated stainless steel jewellery, wired with analytics so enquiries don't get lost.">
             <a href="https://4evercharmed.co.za" target="_blank" rel="noopener">
               <span class="row-title">4evercharmed</span>
-              <span class="row-meta mono">LIVE · CATALOGUE</span>
+              <span class="row-meta mono">LIVE</span>
             </a>
           </li>
-          <li class="index-row" data-cat="catalogue" data-meta="STAGING BUILD · GITHUB PAGES" data-note="Dark, minimal staging build for men's stainless steel pieces, built around market-to-online buyers.">
+          <li class="index-row tilt-card" data-cat="catalogue" data-meta="STAGING · GITHUB PAGES" data-note="Moody men's steel catalogue built for people coming off a market table who just want sizes, prices, and a fast WhatsApp quote.">
             <a href="#brief">
               <span class="row-title">FOR HIM by Her</span>
-              <span class="row-meta mono">STAGING · STEEL</span>
+              <span class="row-meta mono">STAGING</span>
             </a>
           </li>
-          <li class="index-row" data-cat="commerce" data-meta="SHOPIFY ADMIN · HANDOVER" data-note="Clean storefront builds with variant rules, shipping zones, and a direct walkthrough so you aren't locked out.">
+          <li class="index-row tilt-card" data-cat="commerce" data-meta="SHOPIFY · HANDOVER" data-note="Storefronts set up with real shipping zones, variant rules, and a plain walkthrough so you aren't begging a dev to change a price.">
             <a href="#rates">
               <span class="row-title">Shopify Builds</span>
               <span class="row-meta mono">COMMERCE</span>
             </a>
           </li>
         </ul>
-        <aside class="work-aside">
+        <aside class="work-aside tilt-card">
           <p class="mono" style="color: var(--sage); margin: 0 0 6px;" id="workMeta">4EVERCHARMED.CO.ZA · LIVE</p>
-          <p id="workNote">Multi-page catalogue for gold- and silver-plated stainless steel pieces with analytics and quick order enquiries.</p>
+          <p id="workNote">Multi-page catalogue for plated stainless steel jewellery, wired with analytics so enquiries don't get lost.</p>
         </aside>
       </div>
     </section>
 
     <section class="block reveal" id="source">
       <div class="block-head">
-        <div class="block-label mono">02 / BUILT FROM SCRATCH (NO PAGE BUILDERS)</div>
+        <div class="block-label mono">02 / ACTUAL CODE, NOT DRAG-AND-DROP</div>
         <div class="code-tabs mono" role="tablist" aria-label="Source snippet">
           <button type="button" class="is-on" data-file="html">index.html</button>
           <button type="button" data-file="css">style.css</button>
@@ -124,10 +124,10 @@
       </div>
 
       <div class="source-grid">
-        <div class="code-pane">
+        <div class="code-pane tilt-card">
           <div class="pane-bar mono">
             <span id="codeFilename">index.html</span>
-            <span style="color: var(--sage);">ZERO WP / ZERO ELEMENTOR</span>
+            <span style="color: var(--sage);">NO WORDPRESS / NO ELEMENTOR</span>
           </div>
           <div class="code-wrap">
             <div class="scanline" aria-hidden="true"></div>
@@ -135,15 +135,15 @@
           </div>
         </div>
 
-        <div class="render-pane">
+        <div class="render-pane tilt-card">
           <div class="pane-bar mono">
-            <span>RENDERED OUTPUT</span>
-            <span style="color: var(--muted);">60FPS · MOBILE READY</span>
+            <span>WHAT IT RENDERS TO</span>
+            <span style="color: var(--muted);">LIGHTWEIGHT</span>
           </div>
           <div class="render-stage" id="renderStage">
-            <span class="mono" style="color: var(--sage);">CATALOGUE · 4EVERCHARMED</span>
-            <h3 class="serif">Plated steel, priced clearly.</h3>
-            <p>Hand-written markup means no unused scripts slowing down checkout on mobile data.</p>
+            <span class="mono" style="color: var(--sage);">4EVERCHARMED</span>
+            <h3 class="serif">Prices right where people look.</h3>
+            <p>No heavy builder scripts sitting on top of your photos when someone opens the link on mobile data.</p>
             <div class="render-foot mono">
               <span>JS: 4.2KB</span>
               <span>CLS: 0.00</span>
@@ -154,42 +154,45 @@
     </section>
 
     <section class="block reveal" id="rates">
-      <div class="block-label mono">03 / PACKAGES &amp; ADD-ONS</div>
+      <div class="block-head">
+        <div class="block-label mono">03 / RATES</div>
+        <span class="mono" style="color: var(--muted);">Click any row to load it into your brief</span>
+      </div>
       <ul class="rate-list">
-        <li class="rate-row" data-pkg="01 · Landing Page" data-zar="1500">
-          <span class="mono">01</span>
-          <strong>Landing Page</strong>
-          <span class="rate-copy">One focused page for a launch or offer.</span>
+        <li class="rate-row tilt-card" tabindex="0" data-pkg="01 · Landing Page" data-zar="1500">
+          <span class="mono rate-num">01</span>
+          <strong class="rate-name">Landing Page</strong>
+          <span class="rate-copy">One tight page for a drop, event, or offer.</span>
           <span class="rate-price mono" data-zar="1500">R1,500</span>
         </li>
-        <li class="rate-row" data-pkg="02 · Portfolio Site" data-zar="1800">
-          <span class="mono">02</span>
-          <strong>Portfolio Site</strong>
-          <span class="rate-copy">Editorial grid and notes for creatives.</span>
+        <li class="rate-row tilt-card" tabindex="0" data-pkg="02 · Portfolio Site" data-zar="1800">
+          <span class="mono rate-num">02</span>
+          <strong class="rate-name">Portfolio Site</strong>
+          <span class="rate-copy">Clean layout for work samples without clutter.</span>
           <span class="rate-price mono" data-zar="1800">R1,800</span>
         </li>
-        <li class="rate-row" data-pkg="03 · Boutique Business" data-zar="2000">
-          <span class="mono">03</span>
-          <strong>Boutique Business</strong>
-          <span class="rate-copy">Structured sections, services, and FAQ.</span>
+        <li class="rate-row tilt-card" tabindex="0" data-pkg="03 · Boutique Business" data-zar="2000">
+          <span class="mono rate-num">03</span>
+          <strong class="rate-name">Boutique Business</strong>
+          <span class="rate-copy">Services, proof, and answers people actually ask.</span>
           <span class="rate-price mono" data-zar="2000">R2,000</span>
         </li>
-        <li class="rate-row" data-pkg="04 · Booking Website" data-zar="2800">
-          <span class="mono">04</span>
-          <strong>Booking Website</strong>
-          <span class="rate-copy">Slot requests, policies, and confirmations.</span>
+        <li class="rate-row tilt-card" tabindex="0" data-pkg="04 · Booking Website" data-zar="2800">
+          <span class="mono rate-num">04</span>
+          <strong class="rate-name">Booking Website</strong>
+          <span class="rate-copy">Slot requests, deposit rules, and confirmations.</span>
           <span class="rate-price mono" data-zar="2800">R2,800</span>
         </li>
-        <li class="rate-row" data-pkg="05 · Catalogue Build" data-zar="3500">
-          <span class="mono">05</span>
-          <strong>Catalogue Build</strong>
-          <span class="rate-copy">Variants, filters, and order summary flow.</span>
+        <li class="rate-row tilt-card" tabindex="0" data-pkg="05 · Catalogue Build" data-zar="3500">
+          <span class="mono rate-num">05</span>
+          <strong class="rate-name">Catalogue Build</strong>
+          <span class="rate-copy">Variants, filters, and a quick order summary.</span>
           <span class="rate-price mono" data-zar="3500">R3,500</span>
         </li>
-        <li class="rate-row" data-pkg="06 · Shopify Store" data-zar="4800">
-          <span class="mono">06</span>
-          <strong>Shopify Store</strong>
-          <span class="rate-copy">Collections, shipping, payments, walkthrough.</span>
+        <li class="rate-row tilt-card" tabindex="0" data-pkg="06 · Shopify Store" data-zar="4800">
+          <span class="mono rate-num">06</span>
+          <strong class="rate-name">Shopify Store</strong>
+          <span class="rate-copy">Collections, shipping, checkout, and handover.</span>
           <span class="rate-price mono" data-zar="4800">R4,800</span>
         </li>
       </ul>
@@ -206,42 +209,42 @@
     </section>
 
     <section class="block reveal" id="process">
-      <div class="block-label mono">04 / HOW IT MOVES</div>
+      <div class="block-label mono">04 / HOW IT GOES</div>
       <div class="steps-strip">
         <div class="step-item">
-          <span class="mono">01 · SCOPE</span>
-          <p>Quick chat on goals, pages, and timing.</p>
+          <span class="mono">01 · TALK</span>
+          <p>We figure out what you actually need first—no upsell script.</p>
         </div>
         <div class="step-item">
-          <span class="mono">02 · DRAFT</span>
-          <p>Type, layout, and first clickable pass.</p>
+          <span class="mono">02 · SKETCH</span>
+          <p>You see structure and type early, not after weeks of silence.</p>
         </div>
         <div class="step-item">
           <span class="mono">03 · BUILD</span>
-          <p>Responsive polish, forms, and revisions.</p>
+          <p>Coded for phones first, then revised together.</p>
         </div>
         <div class="step-item">
-          <span class="mono">04 · SHIP</span>
-          <p>DNS setup, QA, and 30-day snag support.</p>
+          <span class="mono">04 · LIVE</span>
+          <p>DNS hooked up, tested, and 30 days of fixes if anything acts up.</p>
         </div>
       </div>
     </section>
 
     <section class="block reveal" id="reviews">
       <div class="block-head">
-        <div class="block-label mono">05 / REVIEWS</div>
+        <div class="block-label mono">05 / FEEDBACK</div>
         <span class="mono review-status" id="reviewStatus">4EVERCHARMED · CATALOGUE</span>
       </div>
       <ul class="review-list">
-        <li class="review-row is-active" data-detail="4EVERCHARMED · CATALOGUE — Mobile catalogue & enquiry flow">
+        <li class="review-row is-active tilt-card" data-detail="4EVERCHARMED · CATALOGUE — Mobile catalogue & enquiry flow">
           <blockquote class="review-quote">
-            "Customers actually find what they want on their phones now instead of asking for a price list in DMs."
+            "People actually browse on their phones now instead of asking for a price list in my DMs."
           </blockquote>
           <span class="review-who mono">4EVERCHARMED</span>
         </li>
-        <li class="review-row" data-detail="FOR HIM BY HER · STEEL — Market-to-online variant staging">
+        <li class="review-row tilt-card" data-detail="FOR HIM BY HER · STEEL — Market-to-online variant staging">
           <blockquote class="review-quote">
-            "Clean, dark, and straight to the point—variants and WhatsApp quotes work without clutter."
+            "Felt like someone who knows market buyers built it—sizes, dark layout, straight to WhatsApp."
           </blockquote>
           <span class="review-who mono">FOR HIM BY HER</span>
         </li>
@@ -249,23 +252,23 @@
     </section>
 
     <section class="block note-band reveal" id="note">
-      <div class="block-label mono">06 / WHO IS ACTUALLY WRITING THIS</div>
+      <div class="block-label mono">06 / WHO'S BEHIND IT</div>
       <div class="note-grid">
-        <h2 class="serif">Ammaarah — UNISA student, market seller, stubborn about clean code.</h2>
+        <h2 class="serif">I'm Ammaarah—UNISA student, market seller, and way too picky about spacing.</h2>
         <div class="note-text">
           <p>
-            I started coding because I got tired of websites that looked impressive in a screenshot and fell apart on a phone. Sitting down late at night to make spacing, typography, and a checkout flow click together is still my favourite part of the work.
+            I got hooked on coding because I'm stubborn about things working properly. There's a specific quiet satisfaction in taking a blank file late at night, fixing one broken margin, and watching a site finally breathe.
           </p>
           <p>
-            You deal directly with me from first message to DNS go-live. 50% deposit books the slot; the rest is due when it's ready to launch.
+            You don't get passed to a junior or a ticket queue. 50% deposit books your week; the rest is due when we're ready to point the domain live.
           </p>
         </div>
       </div>
     </section>
 
     <section class="block reveal" id="brief">
-      <div class="block-label mono">07 / START A BRIEF</div>
-      <form class="brief-form" id="briefForm">
+      <div class="block-label mono">07 / BRIEF</div>
+      <form class="brief-form tilt-card" id="briefForm">
         <div class="field-row">
           <input type="text" id="bName" placeholder="Your name" required />
           <input type="text" id="bBrand" placeholder="Brand or @handle" />
@@ -278,13 +281,13 @@
             <option value="06 · Shopify Store" data-zar="4800">06 · Shopify Store</option>
           </select>
         </div>
-        <textarea id="bNotes" rows="2" placeholder="What are you launching, and when?"></textarea>
+        <textarea id="bNotes" rows="2" placeholder="What are you selling, and when do you want it up?"></textarea>
         <pre class="brief-preview mono" id="briefPreview"></pre>
         <div class="brief-bar">
           <span class="mono" id="bTotal" style="color: var(--sage);">Est. R2,000</span>
           <div class="brief-actions">
             <button type="button" class="ghost-btn magnetic" id="copyBtn">Copy brief</button>
-            <button type="submit" class="sage-btn magnetic">Send on WhatsApp</button>
+            <button type="submit" class="sage-btn magnetic">Open WhatsApp</button>
           </div>
         </div>
       </form>
@@ -293,10 +296,10 @@
 
   <footer class="foot">
     <span>Aura Web Studio · Cape Town</span>
-    <span class="mono">aurawebbsstudio@gmail.com</span>
+    <span class="mono">studio@aurawebstudio.co.za</span>
     <span class="mono">© 2026</span>
   </footer>
 
-  <script src="./script.js?v=8"></script>
+  <script src="./script.js?v=9"></script>
 </body>
 </html>
