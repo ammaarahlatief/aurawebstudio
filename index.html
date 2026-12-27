@@ -8,10 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=7" />
+  <link rel="stylesheet" href="./style.css?v=8" />
 </head>
 <body>
   <div class="hairline-progress" id="hairlineProgress" aria-hidden="true"></div>
+  <div class="ambient-cursor" id="ambientCursor" aria-hidden="true"></div>
 
   <header class="head">
     <a href="#top" class="brand">
@@ -29,12 +30,12 @@
     <div class="curr" role="group" aria-label="Currency">
       <button type="button" class="is-on" data-curr="ZAR">ZAR</button>
       <button type="button" data-curr="USD">USD</button>
-      <button type="button" data-curr="GBP">GBP</button>
+      <button type="button" class="curr button" data-curr="GBP">GBP</button>
     </div>
   </header>
 
   <main id="top">
-    <section class="mast">
+    <section class="mast reveal">
       <div class="mast-meta mono">
         <span>CAPE TOWN</span>
         <span id="clock">CPT --:--</span>
@@ -45,8 +46,8 @@
         Custom HTML, CSS, and JavaScript—plus Shopify setups—without bloated themes or agency theatre.
       </p>
       <div class="mast-actions">
-        <a href="#brief" class="sage-btn">Start a brief</a>
-        <button type="button" class="ghost-btn" id="copyEmailBtn">Copy aurawebbsstudio@gmail.com</button>
+        <a href="#brief" class="sage-btn magnetic">Start a brief</a>
+        <button type="button" class="ghost-btn magnetic" id="copyEmailBtn">Copy aurawebbsstudio@gmail.com</button>
       </div>
     </section>
 
@@ -74,7 +75,7 @@
       </div>
     </div>
 
-    <section class="block" id="work">
+    <section class="block reveal" id="work">
       <div class="block-head">
         <div class="block-label mono">01 / SELECTED WORK</div>
         <div class="filters mono" role="group" aria-label="Filter work">
@@ -111,7 +112,7 @@
       </div>
     </section>
 
-    <section class="block" id="source">
+    <section class="block reveal" id="source">
       <div class="block-head">
         <div class="block-label mono">02 / BUILT FROM SCRATCH (NO PAGE BUILDERS)</div>
         <div class="code-tabs mono" role="tablist" aria-label="Source snippet">
@@ -128,7 +129,10 @@
             <span id="codeFilename">index.html</span>
             <span style="color: var(--sage);">ZERO WP / ZERO ELEMENTOR</span>
           </div>
-          <pre class="code-block mono" id="codeStream"></pre>
+          <div class="code-wrap">
+            <div class="scanline" aria-hidden="true"></div>
+            <pre class="code-block mono"><code id="codeStream"></code><span class="caret" aria-hidden="true"></span></pre>
+          </div>
         </div>
 
         <div class="render-pane">
@@ -149,7 +153,7 @@
       </div>
     </section>
 
-    <section class="block" id="rates">
+    <section class="block reveal" id="rates">
       <div class="block-label mono">03 / PACKAGES &amp; ADD-ONS</div>
       <ul class="rate-list">
         <li class="rate-row" data-pkg="01 · Landing Page" data-zar="1500">
@@ -201,7 +205,7 @@
       </div>
     </section>
 
-    <section class="block" id="process">
+    <section class="block reveal" id="process">
       <div class="block-label mono">04 / HOW IT MOVES</div>
       <div class="steps-strip">
         <div class="step-item">
@@ -223,31 +227,28 @@
       </div>
     </section>
 
-    <section class="block" id="reviews">
-      <div class="block-label mono">05 / REVIEWS &amp; NOTES</div>
+    <section class="block reveal" id="reviews">
+      <div class="block-head">
+        <div class="block-label mono">05 / REVIEWS</div>
+        <span class="mono review-status" id="reviewStatus">4EVERCHARMED · CATALOGUE</span>
+      </div>
       <ul class="review-list">
-        <li class="review-row">
+        <li class="review-row is-active" data-detail="4EVERCHARMED · CATALOGUE — Mobile catalogue & enquiry flow">
           <blockquote class="review-quote">
             "Customers actually find what they want on their phones now instead of asking for a price list in DMs."
           </blockquote>
-          <span class="review-who mono">4EVERCHARMED · CATALOGUE</span>
+          <span class="review-who mono">4EVERCHARMED</span>
         </li>
-        <li class="review-row">
+        <li class="review-row" data-detail="FOR HIM BY HER · STEEL — Market-to-online variant staging">
           <blockquote class="review-quote">
-            "Zero agency back-and-forth. We sent our product list, got a clean layout fast, and could still edit it ourselves."
+            "Clean, dark, and straight to the point—variants and WhatsApp quotes work without clutter."
           </blockquote>
-          <span class="review-who mono">MARKET VENDOR · CAPE TOWN</span>
-        </li>
-        <li class="review-row">
-          <blockquote class="review-quote">
-            "The handover walkthrough saved us weeks of guessing with collections, shipping rules, and discount codes."
-          </blockquote>
-          <span class="review-who mono">SHOPIFY CLIENT · STORE SETUP</span>
+          <span class="review-who mono">FOR HIM BY HER</span>
         </li>
       </ul>
     </section>
 
-    <section class="block note-band" id="note">
+    <section class="block note-band reveal" id="note">
       <div class="block-label mono">06 / WHO IS ACTUALLY WRITING THIS</div>
       <div class="note-grid">
         <h2 class="serif">Ammaarah — UNISA student, market seller, stubborn about clean code.</h2>
@@ -262,7 +263,7 @@
       </div>
     </section>
 
-    <section class="block" id="brief">
+    <section class="block reveal" id="brief">
       <div class="block-label mono">07 / START A BRIEF</div>
       <form class="brief-form" id="briefForm">
         <div class="field-row">
@@ -282,8 +283,8 @@
         <div class="brief-bar">
           <span class="mono" id="bTotal" style="color: var(--sage);">Est. R2,000</span>
           <div class="brief-actions">
-            <button type="button" class="ghost-btn" id="copyBtn">Copy brief</button>
-            <button type="submit" class="sage-btn">Send on WhatsApp</button>
+            <button type="button" class="ghost-btn magnetic" id="copyBtn">Copy brief</button>
+            <button type="submit" class="sage-btn magnetic">Send on WhatsApp</button>
           </div>
         </div>
       </form>
@@ -296,6 +297,6 @@
     <span class="mono">© 2026</span>
   </footer>
 
-  <script src="./script.js?v=7"></script>
+  <script src="./script.js?v=8"></script>
 </body>
 </html>

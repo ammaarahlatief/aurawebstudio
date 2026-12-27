@@ -77,6 +77,16 @@ document.querySelectorAll(".code-tabs button[data-file]").forEach((btn) => {
 
 document.getElementById("replayCodeBtn").addEventListener("click", () => typeSnippet(activeFile));
 
+document.querySelectorAll(".review-row").forEach((row) => {
+  const activate = () => {
+    document.querySelectorAll(".review-row").forEach((r) => r.classList.toggle("is-active", r === row));
+    const status = document.getElementById("reviewStatus");
+    if (status && row.dataset.detail) status.textContent = row.dataset.detail;
+  };
+  row.addEventListener("mouseenter", activate);
+  row.addEventListener("click", activate);
+});
+
 function buildMessage() {
   const name = document.getElementById("bName").value.trim() || "there";
   const brand = document.getElementById("bBrand").value.trim();
@@ -210,10 +220,44 @@ document.getElementById("briefForm").addEventListener("submit", (e) => {
   window.open(`https://wa.me/?text=${encodeURIComponent(buildMessage())}`, "_blank", "noopener");
 });
 
-window.addEventListener("mousemove", (e) => {
-  document.body.style.setProperty("--mx", `${e.clientX}px`);
-  document.body.style.setProperty("--my", `${e.clientY + window.scrollY}px`);
-}, { passive: true });
+/* Pointer glow + subtle magnetic pull */
+const finePointer = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
+if (finePointer) {
+  window.addEventListener("mousemove", (e) => {
+    document.body.style.setProperty("--mx", `${e.clientX}px`);
+    document.body.style.setProperty("--my", `${e.clientY + window.scrollY}px`);
+    document.body.style.setProperty("--cx", `${e.clientX}px`);
+    document.body.style.setProperty("--cy", `${e.clientY}px`);
+  }, { passive: true });
+
+  document.querySelectorAll(".magnetic").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.14;
+      el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    });
+    el.addEventListener("mouseleave", () => {
+      el.style.transform = "";
+    });
+  });
+}
+
+/* Scroll reveal */
+const reveals = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach((el) => io.observe(el));
+} else {
+  reveals.forEach((el) => el.classList.add("is-in"));
+}
 
 const bar = document.getElementById("hairlineProgress");
 window.addEventListener("scroll", () => {
