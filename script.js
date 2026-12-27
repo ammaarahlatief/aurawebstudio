@@ -9,22 +9,22 @@ const CODE_SAMPLES = {
     name: "index.html",
     code: `<section class="catalogue" data-brand="4evercharmed">\n  <header><h1>Prices where buyers look.</h1></header>\n  <ul id="grid" data-filter="all"></ul>\n</section>`,
     tag: "4EVERCHARMED",
-    title: "Prices right where people look.",
-    desc: "No heavy builder scripts sitting on top of your photos when someone opens the link on mobile data."
+    title: "Prices where people actually look.",
+    desc: "No bloated theme scripts fighting your photos when someone opens the link on mobile data."
   },
   css: {
     name: "style.css",
     code: `.catalogue {\n  background: #0D1110;\n  color: #F3F2EE;\n  border-top: 1px solid rgba(243,242,238,.14);\n  transition: border-color .25s cubic-bezier(.22,1,.36,1);\n}`,
-    tag: "TYPE & HAIRLINES",
-    title: "Readable outside, not just in Figma.",
-    desc: "Fluid clamp() sizing and dark contrast so product names stay legible in daylight."
+    tag: "TYPE & LINES",
+    title: "Easy to read outside, not just on my laptop.",
+    desc: "Fluid clamp() sizes and dark contrast so titles stay clear in daylight."
   },
   js: {
     name: "script.js",
     code: `grid.addEventListener("click", (e) => {\n  const item = e.target.closest("[data-sku]");\n  if (!item) return;\n  openOrderDrawer(item.dataset.sku);\n});`,
     tag: "VANILLA JS",
-    title: "Fast filters, no extra plugins.",
-    desc: "A few lines of delegated JS handle variants, currencies, and WhatsApp briefs."
+    title: "Quick filters, no extra plugins.",
+    desc: "A few lines of plain JS handle variants, currencies, and WhatsApp briefs."
   }
 };
 
