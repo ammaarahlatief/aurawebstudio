@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=6" />
+  <link rel="stylesheet" href="./style.css?v=7" />
 </head>
 <body>
   <div class="hairline-progress" id="hairlineProgress" aria-hidden="true"></div>
@@ -20,8 +20,9 @@
     </a>
     <nav class="nav">
       <a href="#work">Work</a>
+      <a href="#source">Source</a>
       <a href="#rates">Rates</a>
-      <a href="#process">Process</a>
+      <a href="#reviews">Reviews</a>
       <a href="#note">Note</a>
       <a href="#brief">Brief</a>
     </nav>
@@ -110,8 +111,46 @@
       </div>
     </section>
 
+    <section class="block" id="source">
+      <div class="block-head">
+        <div class="block-label mono">02 / BUILT FROM SCRATCH (NO PAGE BUILDERS)</div>
+        <div class="code-tabs mono" role="tablist" aria-label="Source snippet">
+          <button type="button" class="is-on" data-file="html">index.html</button>
+          <button type="button" data-file="css">style.css</button>
+          <button type="button" data-file="js">script.js</button>
+          <button type="button" id="replayCodeBtn">Replay</button>
+        </div>
+      </div>
+
+      <div class="source-grid">
+        <div class="code-pane">
+          <div class="pane-bar mono">
+            <span id="codeFilename">index.html</span>
+            <span style="color: var(--sage);">ZERO WP / ZERO ELEMENTOR</span>
+          </div>
+          <pre class="code-block mono" id="codeStream"></pre>
+        </div>
+
+        <div class="render-pane">
+          <div class="pane-bar mono">
+            <span>RENDERED OUTPUT</span>
+            <span style="color: var(--muted);">60FPS · MOBILE READY</span>
+          </div>
+          <div class="render-stage" id="renderStage">
+            <span class="mono" style="color: var(--sage);">CATALOGUE · 4EVERCHARMED</span>
+            <h3 class="serif">Plated steel, priced clearly.</h3>
+            <p>Hand-written markup means no unused scripts slowing down checkout on mobile data.</p>
+            <div class="render-foot mono">
+              <span>JS: 4.2KB</span>
+              <span>CLS: 0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="block" id="rates">
-      <div class="block-label mono">02 / PACKAGES &amp; ADD-ONS</div>
+      <div class="block-label mono">03 / PACKAGES &amp; ADD-ONS</div>
       <ul class="rate-list">
         <li class="rate-row" data-pkg="01 · Landing Page" data-zar="1500">
           <span class="mono">01</span>
@@ -163,7 +202,7 @@
     </section>
 
     <section class="block" id="process">
-      <div class="block-label mono">03 / HOW IT MOVES</div>
+      <div class="block-label mono">04 / HOW IT MOVES</div>
       <div class="steps-strip">
         <div class="step-item">
           <span class="mono">01 · SCOPE</span>
@@ -184,8 +223,32 @@
       </div>
     </section>
 
+    <section class="block" id="reviews">
+      <div class="block-label mono">05 / REVIEWS &amp; NOTES</div>
+      <ul class="review-list">
+        <li class="review-row">
+          <blockquote class="review-quote">
+            "Customers actually find what they want on their phones now instead of asking for a price list in DMs."
+          </blockquote>
+          <span class="review-who mono">4EVERCHARMED · CATALOGUE</span>
+        </li>
+        <li class="review-row">
+          <blockquote class="review-quote">
+            "Zero agency back-and-forth. We sent our product list, got a clean layout fast, and could still edit it ourselves."
+          </blockquote>
+          <span class="review-who mono">MARKET VENDOR · CAPE TOWN</span>
+        </li>
+        <li class="review-row">
+          <blockquote class="review-quote">
+            "The handover walkthrough saved us weeks of guessing with collections, shipping rules, and discount codes."
+          </blockquote>
+          <span class="review-who mono">SHOPIFY CLIENT · STORE SETUP</span>
+        </li>
+      </ul>
+    </section>
+
     <section class="block note-band" id="note">
-      <div class="block-label mono">04 / WHO IS ACTUALLY WRITING THIS</div>
+      <div class="block-label mono">06 / WHO IS ACTUALLY WRITING THIS</div>
       <div class="note-grid">
         <h2 class="serif">Ammaarah — UNISA student, market seller, stubborn about clean code.</h2>
         <div class="note-text">
@@ -200,7 +263,7 @@
     </section>
 
     <section class="block" id="brief">
-      <div class="block-label mono">05 / START A BRIEF</div>
+      <div class="block-label mono">07 / START A BRIEF</div>
       <form class="brief-form" id="briefForm">
         <div class="field-row">
           <input type="text" id="bName" placeholder="Your name" required />
@@ -233,6 +296,6 @@
     <span class="mono">© 2026</span>
   </footer>
 
-  <script src="./script.js?v=6"></script>
+  <script src="./script.js?v=7"></script>
 </body>
 </html>

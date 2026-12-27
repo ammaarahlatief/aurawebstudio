@@ -4,13 +4,78 @@ const RATES = {
   GBP: { symbol: "£", rate: 0.043 }
 };
 
+const CODE_SAMPLES = {
+  html: {
+    name: "index.html",
+    code: `<section class="catalogue" data-brand="4evercharmed">\n  <header><h1>Plated steel, priced clearly.</h1></header>\n  <ul id="grid" data-filter="all"></ul>\n</section>`,
+    tag: "CATALOGUE · 4EVERCHARMED",
+    title: "Plated steel, priced clearly.",
+    desc: "Hand-written markup means no unused scripts slowing down checkout on mobile data."
+  },
+  css: {
+    name: "style.css",
+    code: `.catalogue {\n  background: #0D1110;\n  color: #F3F2EE;\n  border-top: 1px solid rgba(243,242,238,.14);\n  transition: padding-left .28s cubic-bezier(.22,1,.36,1);\n}`,
+    tag: "TYPOGRAPHY & RHYTHM",
+    title: "Hairlines over heavy boxes.",
+    desc: "Fluid clamp() scales and obsidian contrast keep product titles readable outdoors."
+  },
+  js: {
+    name: "script.js",
+    code: `grid.addEventListener("click", (e) => {\n  const item = e.target.closest("[data-sku]");\n  if (!item) return;\n  openOrderDrawer(item.dataset.sku);\n});`,
+    tag: "INTERACTION · VANILLA JS",
+    title: "Instant filters, zero bloat.",
+    desc: "Event delegation handles variants, currencies, and WhatsApp briefs in a few kilobytes."
+  }
+};
+
 let curr = "ZAR";
 const extras = new Map();
+let activeFile = "html";
+let typeTimer = null;
 
 const fmt = (zar, suffix = "") => {
   const r = RATES[curr];
   return `${r.symbol}${Math.round(Number(zar) * r.rate).toLocaleString("en-ZA")}${suffix}`;
 };
+
+function typeSnippet(key) {
+  activeFile = key;
+  const sample = CODE_SAMPLES[key];
+  const block = document.getElementById("codeStream");
+  const filename = document.getElementById("codeFilename");
+  const stage = document.getElementById("renderStage");
+
+  filename.textContent = sample.name;
+  stage.innerHTML = `
+    <span class="mono" style="color: var(--sage);">${sample.tag}</span>
+    <h3 class="serif">${sample.title}</h3>
+    <p>${sample.desc}</p>
+    <div class="render-foot mono"><span>JS: 4.2KB</span><span>CLS: 0.00</span></div>
+  `;
+
+  if (typeTimer) clearInterval(typeTimer);
+  const full = sample.code;
+  let i = 0;
+  block.textContent = "";
+
+  typeTimer = setInterval(() => {
+    i += 3;
+    block.textContent = full.slice(0, i);
+    if (i >= full.length) {
+      clearInterval(typeTimer);
+      typeTimer = null;
+    }
+  }, 14);
+}
+
+document.querySelectorAll(".code-tabs button[data-file]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".code-tabs button[data-file]").forEach((b) => b.classList.toggle("is-on", b === btn));
+    typeSnippet(btn.dataset.file);
+  });
+});
+
+document.getElementById("replayCodeBtn").addEventListener("click", () => typeSnippet(activeFile));
 
 function buildMessage() {
   const name = document.getElementById("bName").value.trim() || "there";
@@ -173,3 +238,4 @@ tickClock();
 setInterval(tickClock, 30000);
 
 syncPrices();
+typeSnippet("html");
